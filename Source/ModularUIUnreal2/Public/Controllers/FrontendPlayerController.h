@@ -14,4 +14,6 @@ class MODULARUIUNREAL2_API AFrontendPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 	
+protected:	
+	virtual void OnPossess(APawn* InPawn) override;
 };

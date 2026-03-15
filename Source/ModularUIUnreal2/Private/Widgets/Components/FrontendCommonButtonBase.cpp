@@ -1,0 +1,18 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#include "CommonTextBlock.h"
+#include "Widgets/Components/FrontendCommonButtonBase.h"
+
+void UFrontendCommonButtonBase::SetButtonText(FText InText)
+{
+	if(CommonTextBlock_ButtonText && !InText.IsEmpty())
+	{
+		CommonTextBlock_ButtonText->SetText(bUserUpperCaseForButtonText? InText.ToUpper() : InText);
+	}
+}
+
+void UFrontendCommonButtonBase::NativePreConstruct()
+{
+	Super::NativePreConstruct();
+	SetButtonText(ButtonDisplayText);
+}
